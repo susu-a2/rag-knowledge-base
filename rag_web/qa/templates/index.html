@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="utf-8">
+    <title>我的知识库问答</title>
+</head>
+<body>
+    <h1>我的知识库问答</h1>
+    <form method="get">
+        <input type="text" name="q" value="{{ q }}" placeholder="问点什么..." size="50">
+        <button type="submit">提问</button>
+    </form>
+    {% if answer %}
+    <h3>回答：</h3>
+    <p>{{ answer }}</p>
+    {% endif %}
+</body>
+</html>
