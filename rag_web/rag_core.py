@@ -8,14 +8,22 @@ client = OpenAI(
 )
 
 def embed(texts):
-    resp = client.embeddings.create(model="text-embedding-v3", input=texts)
-    return [item.embedding for item in resp.data]
+    out = []
+    for i in range(0,len(texts),10):
+        batch = texts[i:i+10]
+        resp = client.embeddings.create(model="text-embedding-v3", input=batch)
+        out.extend([item.embedding for item in resp.data])
+    return out
 
 # 关键：启动时读一次文档、建一次库；放进 ask() 里每次提问都重建，又慢又费钱
 with open("mydata.txt", encoding="utf-8") as f:
     docs = [p.strip() for p in f.read().split("\n\n") if len(p.strip()) > 10]
 
 chroma = chromadb.Client()
+try:
+    chroma.delete_collection("mydata")
+except Exception:
+    pass
 col = chroma.create_collection("mydata")
 col.add(documents=docs, embeddings=embed(docs),
         ids=[str(i) for i in range(len(docs))])
