@@ -25,7 +25,8 @@ SECRET_KEY = 'django-insecure-*otdf08^or7)%3qjwt(vju1b#m*0l5k=(enxfezqz_))^e-6jd
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = []
+# Docker 容器化：允许所有 host 访问（本地学习项目；生产环境应收紧为具体域名）
+ALLOWED_HOSTS = ["*"]
 
 
 # Application definition

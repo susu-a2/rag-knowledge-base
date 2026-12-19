@@ -27,7 +27,7 @@ RAG（检索增强生成）的思路很朴素：**开卷考试**。先从资料�
 | 向量库 | ChromaDB（本地） |
 | 后端 | Python 3.11 + Django 5 |
 | SDK | OpenAI 兼容接口 |
-| 部署 | Docker（见下方待办） |
+| 部署 | Docker（已写好 Dockerfile，见下方） |
 
 ## 项目结构
 
@@ -67,6 +67,24 @@ python manage.py runserver
 ```
 
 > **安全提示**：API Key 只通过环境变量读取，代码中用 `os.environ.get()` 获取，仓库里没有任何明文密钥。
+
+### Docker 部署
+
+`rag_web/` 目录下已备好 `Dockerfile`、`requirements.txt`、`.dockerignore`。装好 Docker Desktop 后：
+
+```bash
+cd rag_web
+
+# 构建镜像（首次会拉基础镜像 + 装依赖，约数百 MB，请留意流量）
+docker build -t rag-qa .
+
+# 启动容器：Key 用 -e 传入，端口映射 8000:8000
+docker run -d -p 8000:8000 -e DASHSCOPE_API_KEY="你的 API Key" rag-qa
+
+# 浏览器访问 http://127.0.0.1:8000/
+```
+
+> Dockerfile 里把 `ALLOWED_HOSTS` 放开为 `["*"]`、`runserver` 绑定 `0.0.0.0`，这是 Django 容器化的标准动作；生产环境需改用 gunicorn 并收紧 host。
 
 ## 核心实现要点
 
